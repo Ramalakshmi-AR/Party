@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Suppliers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+
+    <style>
+        body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins';
+    height: 100%;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 40px 0 40px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-section {
+    display: flex;
+    align-items: baseline;
+    font-size:18px;
+    font-weight: 700;
+}
+
+.logo-section img{
+    width: 150px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 34px;
+    font-size: 1.2rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    cursor: pointer;
+    padding: 3px 0;
+    transition: border-bottom 0.2s;
+}
+
+nav .active {
+    border-bottom: 4px solid #000;
+    font-weight: bold;
+}
+
+nav .signup {
+    font-weight: bold;
+    
+}
+
+a{
+    text-decoration: none;
+    color:black;
+}
+
+@media (max-width: 900px) {
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+        font-size: 1rem;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .search-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+.hero {
+  background: url(12.png) center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.hero h1 {
+  color: #fff;
+  font-size: 3.8em;
+  margin-bottom: 32px;
+  text-shadow: 2px 2px 8px #111;
+}
+.categories {
+  margin: 40px auto 20px auto;
+  max-width: 1200px;
+}
+.categories h2 {
+  margin-bottom: 18px;
+  font-size: 1.4em;
+}
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+  text-align: center;
+}
+.category img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin-bottom: 9px;
+  object-fit: cover;
+  background: #eee;
+}
+.supplier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin: 20px auto 12px auto;
+  max-width: 1200px;
+}
+.supplier-card {
+  background: #fff;
+  border-radius: 16px;
+  
+  overflow: hidden;
+  transition: box-shadow 0.18s;
+}
+.supplier-card:hover {
+  box-shadow: 0 6px 50px rgba(0,0,0,0.15);
+}
+.supplier-card img {
+  width: 100%;
+  height: 300px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.supplier-info {
+  padding: 16px 12px;
+}
+.supplier-info h3 {
+  font-size: 28px;
+  margin: 6px 0;
+  font-weight: 700;
+}
+.supplier-info .stars {
+  color: #ffc700;
+  font-size: 1.55em;
+  margin: 5px 0;
+}
+.pagination {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+.pagination button {
+  background: #eee;
+  color: #222;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 15px;
+  margin: 0 2px;
+  font-size: 24px;
+  cursor: pointer;
+}
+.pagination button:hover {
+  background: #222;
+  color: #fff;
+}
+
+
+.bottom-section {
+  margin: 50px 80px;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+
+.bottom-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bottom-container img {
+  width: 400px;
+  border-radius: 6px;
+}
+
+.bottom-content h2 {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.bottom-content p {
+  margin: 10px 0 20px 0;
+  font-size: 26px;
+  color: #444;
+}
+
+.bottom-content button {
+  background-color: #bdbdbd;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 24px;
+  transition: 0.3s;
+}
+
+.bottom-content button:hover {
+  background-color: #999;
+}@media (max-width: 600px) {
+  .supplier-grid {
+    grid-template-columns: 1fr;
+  }
+  .bottom-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .category-list {
+    gap: 18px;
+  }
+}
+
+
+.footer {
+  background: #ededed;
+  padding: 50px 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.footer-logo h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.footer-logo .one {
+  color: #e91e63;
+  font-family: 'Pacifico', cursive;
+}
+
+.footer-logo .event {
+  font-weight: 600;
+}
+
+.social-icons a {
+  color: #000;
+  font-size: 20px;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #e91e63;
+}
+
+.footer-column h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin: 8px 0;
+}
+
+.footer-column ul li a {
+  color: #333;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #e91e63;
+}
+
+.newsletter p {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.chat-btn {
+  background: none;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.chat-btn:hover {
+  background: #e91e63;
+  color: #fff;
+  border-color: #e91e63;
+}
+
+.footer-bottom {
+   text-align: center;
+  font-size: 16px;
+  padding-top: 20px;
+  color:#555;
+}
+
+.footer-bottom a {
+  color: #000;
+ text-align: center;
+ align-self: center;
+  font-weight: 500;
+}
+
+.footer-bottom a:hover {
+  color: #e91e63;
+}
+
+.footer-logo img{
+  width: 150px;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 5%;
+  }
+}
+
+    </style>
+ </style>
+</head>
+<body>
+
+   <header>
+        <div class="logo-section">
+            <a href="event.html"><img src="logo.png" alt="logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="home.html">Home</a></li>
+                <li><a href="venu.html">Venue</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="media.html">Media</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li class="signup"><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <header class="hero">
+    <h1>Our Suppliers</h1>
+  </header>
+
+  <section class="categories">
+    <h2>Suppliers Categories</h2>
+    <div class="category-list">
+      <div class="category"><img src="sup.png" alt=""><span>PHOTOGRAPHER / VIDEOGRAPHER</span></div>
+      <div class="category"><img src="supplier1.png" alt=""><span>DECORATORS</span></div>
+      <div class="category"><img src="supplier3.png" alt=""><span>VENUE PLANNERS</span></div>
+      <div class="category"><img src="supplier4.png" alt=""><span>CHOREOGRAPHERS</span></div>
+      <div class="category"><img src="supplier5.png" alt=""><span>MAKEUP ARTIST</span></div>
+      <div class="category"><img src="supplier6.png" alt=""><span>BAR SERVICES</span></div>
+      <div class="category"><img src="supplier7.png" alt=""><span>DESIGNERS</span></div>
+    </div>
+  </section>
+
+  <section class="suppliers">
+    <h2>Popular Photographers / Videographers</h2>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <img src="vi4.png" alt="">
+        <div class="supplier-info">
+          <h3>UKO Videos</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★★</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      <div class="supplier-card">
+        <img src="vi3.png" alt="">
+        <div class="supplier-info">
+          <h3>QWE Videos</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★★</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      <div class="supplier-card">
+        <img src="vi2.png" alt="">
+        <div class="supplier-info">
+          <h3>XYZ Videos</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★★</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      <div class="supplier-card">
+        <img src="vi1.png" alt="">
+        <div class="supplier-info">
+          <h3>ABC Videos</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★★</div>
+          <span>(22)</span>
+        </div>
+      </div>
+     
+    </div>
+    <div class="pagination">
+      <button>1</button><button>2</button><button>3</button>
+    </div>
+  </section>
+
+  <section class="suppliers">
+    <h2>Trending Designers</h2>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <img src="31.png" alt="">
+        <div class="supplier-info">
+          <h3>RTY Designers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+     
+
+      <div class="supplier-card">
+        <img src="32.png" alt="">
+        <div class="supplier-info">
+          <h3>STR Designers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      <div class="supplier-card">
+        <img src="33.png" alt="">
+        <div class="supplier-info">
+          <h3>MNQ Designers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      <div class="supplier-card">
+        <img src="34.png" alt="">
+        <div class="supplier-info">
+          <h3>STV Designers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+      
+    </div>
+    <div class="pagination">
+      <button>1</button><button>2</button><button>3</button>
+    </div>
+  </section>
+
+  <section class="suppliers">
+    <h2>Trending Choreographers</h2>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <img src="35.png" alt="">
+        <div class="supplier-info">
+          <h3>MNO Dancers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+
+       <div class="supplier-card">
+        <img src="36.png" alt="">
+        <div class="supplier-info">
+          <h3>KYZ Dancers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+       <div class="supplier-card">
+        <img src="37.png" alt="">
+        <div class="supplier-info">
+          <h3>WMN Dancers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+       <div class="supplier-card">
+        <img src="38.png" alt="">
+        <div class="supplier-info">
+          <h3>PQR Dancers</h3>
+          <span>Chennai</span>
+          <div class="stars">★★★★☆</div>
+          <span>(22)</span>
+        </div>
+      </div>
+
+
+      
+    </div>
+    <div class="pagination">
+      <button>1</button><button>2</button><button>3</button>
+    </div>
+  </section>
+
+
+
+   <section class="bottom-section">
+    <div class="bottom-container">
+      <img src="14.png" alt="Wedding Couple">
+      <div class="bottom-content">
+        <h2>Your Dreams, Our Dreams...</h2>
+        <p>We love to hear from our precious users.<br> For any feedback or queries simply write in to</p>
+        <button>View More</button>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="logo.png" alt="logo">
+      <h4>Social Media</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Venues</h3>
+      <ul>
+        <li><a href="#">Chennai</a></li>
+        <li><a href="#">Mumbai</a></li>
+        <li><a href="#">Dubai</a></li>
+        <li><a href="#">Delhi</a></li>
+        <li><a href="#">Madurai</a></li>
+        <li><a href="#">Kanniyakumari</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Suppliers</h3>
+      <ul>
+        <li><a href="#">Photographers</a></li>
+        <li><a href="#">Decorators</a></li>
+        <li><a href="#">Venues Planner</a></li>
+        <li><a href="#">Choreographers</a></li>
+        <li><a href="#">Designers</a></li>
+        <li><a href="#">Makeup Artists</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column newsletter">
+      <h3>Newsletter</h3>
+      <p>Subscribe To Get Latest<br>Media Updates</p>
+      <button class="chat-btn">Live Chat</button>
+    </div>
+  
+
+  </div>
+  
+  <div class="footer-bottom">
+   
+    <center> Made with love by<br> <a href="creation.html">thecreation.design</a></center>
+  </div>
+</footer>
+
+
+  
+</body>
+</html>
